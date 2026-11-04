@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# bulkRNAseq_mapping — FastQC, STAR, featureCounts, and count matrix in one command.
+set -euo pipefail
+
+PIPELINE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CONFIG=""
+SKIP_FASTQC=0
+SKIP_STAR=0
+SKIP_FEATURECOUNTS=0
+SKIP_COUNT_MATRIX=0
+
+usage() {
+  cat <<EOF
+Usage: bulkRNAseq_mapping --config <config.yaml> [options]
+
+Run bulk RNA-seq mapping:
+  FastQC -> STAR -> featureCounts -> count matrix
+
+Options:
+  --config <file>           Project config.yaml (required)
+  --skip-fastqc             Skip FastQC
+  --skip-star               Skip STAR alignment
+  --skip-featurecounts      Skip featureCounts
+  --skip-count-matrix       Skip count matrix generation
+  -h, --help                Show this help
+
+Project root is the directory containing config.yaml unless paths.project_root
+is set in the config. Edit config.yaml and samples.tsv before each run.
+
+Example:
+  bulkRNAseq_mapping --config /path/to/project/config.yaml
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --config)
+      CONFIG="$2"
+      shift 2
+      ;;
+    --skip-fastqc)
+      SKIP_FASTQC=1
+      shift
+      ;;
+    --skip-star)
+      SKIP_STAR=1
+      shift
+      ;;
+    --skip-featurecounts)
+      SKIP_FEATURECOUNTS=1
+      shift
+      ;;
+    --skip-count-matrix)
+      SKIP_COUNT_MATRIX=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage
+      exit 1
+      ;;
+  esac
+done
+
+if [[ -z "${CONFIG}" ]]; then
+  echo "ERROR: --config is required" >&2
+  usage
+  exit 1
+fi
+
+if [[ ! -f "${CONFIG}" ]]; then
+  echo "ERROR: config not found: ${CONFIG}" >&2
+  exit 1
+fi
+
+CONFIG="$(cd "$(dirname "${CONFIG}")" && pwd)/$(basename "${CONFIG}")"
+export CONFIG_FILE="${CONFIG}"
+export PIPELINE_ROOT
+
+# shellcheck source=../lib/config.sh
+source "${PIPELINE_ROOT}/lib/config.sh"
+
+cd "${PROJECT_ROOT}"
+ensure_dir "${RESULTS_DIR}/logs"
+
+LOG_FILE="${RESULTS_DIR}/logs/bulkRNAseq_mapping_$(date '+%Y%m%d_%H%M%S').log"
+exec > >(tee -a "${LOG_FILE}") 2>&1
+
+log_step "bulkRNAseq_mapping started"
+log_step "Pipeline: ${PIPELINE_ROOT}"
+log_step "Project:  ${PROJECT_ROOT}"
+log_step "Config:   ${CONFIG_FILE}"
+log_step "Log:      ${LOG_FILE}"
+
+if [[ "${SKIP_FASTQC}" -eq 0 ]]; then
+  bash "${PIPELINE_ROOT}/scripts/run_fastqc.sh"
+else
+  log_step "Skipping FastQC"
+fi
+
+if [[ "${SKIP_STAR}" -eq 0 ]]; then
+  bash "${PIPELINE_ROOT}/scripts/run_star.sh"
+else
+  log_step "Skipping STAR"
+fi
+
+if [[ "${SKIP_FEATURECOUNTS}" -eq 0 ]]; then
+  bash "${PIPELINE_ROOT}/scripts/run_featurecounts.sh"
+else
+  log_step "Skipping featureCounts"
+fi
+
+if [[ "${SKIP_COUNT_MATRIX}" -eq 0 ]]; then
+  # shellcheck source=../lib/load_r_env.sh
+  source "${PIPELINE_ROOT}/lib/load_r_env.sh"
+  activate_r_env
+  Rscript "${PIPELINE_ROOT}/scripts/build_count_matrix.R" "${CONFIG_FILE}"
+else
+  log_step "Skipping count matrix"
+fi
+
+log_step "bulkRNAseq_mapping finished successfully"

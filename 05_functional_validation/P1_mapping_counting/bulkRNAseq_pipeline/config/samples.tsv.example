@@ -1,0 +1,4 @@
+sample_id	condition	replicate	species	fastq_r1	fastq_r2
+Sample1	Ctrl	R1	Human	Sample1/Sample1_R1.fastq.gz	Sample1/Sample1_R2.fastq.gz
+Sample2	Ctrl	R2	Human	Sample2/Sample2_R1.fastq.gz	Sample2/Sample2_R2.fastq.gz
+Sample3	OE	R1	Human	Sample3/Sample3_R1.fastq.gz	Sample3/Sample3_R2.fastq.gz

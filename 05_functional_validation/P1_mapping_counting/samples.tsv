@@ -1,0 +1,13 @@
+sample_id	condition	replicate	species	fastq_r1	fastq_r2
+Ctrl1	control	R1	Human	Sample_Control1_076_117/Control1_076_117_S12_L006_R1_001.fastq.gz	Sample_Control1_076_117/Control1_076_117_S12_L006_R2_001.fastq.gz
+Ctrl2	control	R2	Human	Sample_Control2_064_129/Control2_064_129_S13_L006_R1_001.fastq.gz	Sample_Control2_064_129/Control2_064_129_S13_L006_R2_001.fastq.gz
+Ctrl	control	R3	Human	Sample_Control3_052_141/Control3_052_141_S14_L006_R1_001.fastq.gz	Sample_Control3_052_141/Control3_052_141_S14_L006_R2_001.fastq.gz
+RA1	RA	R1	Human	Sample_RA1_040_153/RA1_040_153_S15_L006_R1_001.fastq.gz	Sample_RA1_040_153/RA1_040_153_S15_L006_R2_001.fastq.gz
+RA2	RA	R2	Human	Sample_RA2_028_165/RA2_028_165_S16_L006_R1_001.fastq.gz	Sample_RA2_028_165/RA2_028_165_S16_L006_R2_001.fastq.gz
+RA3	RA	R3	Human	Sample_RA3_016_177/RA3_016_177_S17_L006_R1_001.fastq.gz	Sample_RA3_016_177/RA3_016_177_S17_L006_R2_001.fastq.gz
+T1	T	R1	Human	Sample_T1_004_189/T1_004_189_S18_L006_R1_001.fastq.gz	Sample_T1_004_189/T1_004_189_S18_L006_R2_001.fastq.gz
+T2	T	R2	Human	Sample_T2_087_106/T2_087_106_S19_L006_R1_001.fastq.gz	Sample_T2_087_106/T2_087_106_S19_L006_R2_001.fastq.gz
+T3	T	R3	Human	Sample_T3_075_118/T3_075_118_S20_L006_R1_001.fastq.gz	Sample_T3_075_118/T3_075_118_S20_L006_R2_001.fastq.gz
+RAT1	RAT	R1	Human	Sample_RAT1_063_130/RAT1_063_130_S21_L006_R1_001.fastq.gz	Sample_RAT1_063_130/RAT1_063_130_S21_L006_R2_001.fastq.gz
+RAT2	RAT	R2	Human	Sample_RAT2_051_142/RAT2_051_142_S22_L006_R1_001.fastq.gz	Sample_RAT2_051_142/RAT2_051_142_S22_L006_R2_001.fastq.gz
+RAT3	RAT	R3	Human	Sample_RAT3_039_154/RAT3_039_154_S23_L006_R1_001.fastq.gz	Sample_RAT3_039_154/RAT3_039_154_S23_L006_R2_001.fastq.gz

@@ -1,0 +1,76 @@
+# =============================================================================
+# bulkRNAseq_mapping configuration
+# Copy to your project directory as config.yaml and edit paths before running.
+# =============================================================================
+
+project:
+  name: "bvar"
+  species: "human"           # human | mouse
+  description: "Bulk RNA-seq mapping"
+
+paths:
+  project_root: "."          # where config.yaml and samples.tsv live; results written here
+  rawdata: "/nfs/roberts/pi/pi_ns44/yl2699/Rawdata/BrainVar/BulkRNAseq/RA-TH-human-cellculture"   # absolute path to FASTQ root (recommended)
+  samples: "samples.tsv"
+  results: "results"
+
+# Output subdirectories (match TWIST2 downstream pipeline by default)
+mapping:
+  fastqc: "01_fastqc"
+  star: "03_star"
+  featurecounts: "04_featurecounts"
+  count_matrix: "05_count_matrix"
+
+species:
+  human:
+    genome: "GRCh38.p14"
+    star_index: "/nfs/roberts/pi/pi_ns44/yl2699/reference/Human/GRCh38.p14/STAR_index"
+    gtf: "/nfs/roberts/pi/pi_ns44/yl2699/reference/Human/GRCh38.p14/gencode.v49.primary_assembly.annotation.gtf"
+    org_db: "org.Hs.eg.db"
+  mouse:
+    genome: "GRCm39"
+    star_index: "/path/to/references/STAR/GRCm39"
+    gtf: "/path/to/references/gencode.vM33.annotation.gtf"
+    org_db: "org.Mm.eg.db"
+
+fastqc:
+  threads: 20
+  extra_args: ""
+
+star:
+  threads: 20
+  out_filter_multimap_nmax: 20
+  align_sjoverhang_min: 8
+  align_sjdboverhang_min: 1
+  out_filter_mismatch_nmax: 999
+  out_filter_mismatch_nover_lmax: 0.04
+  align_introns_max: 1000000
+  align_mates_gap_max: 1000000
+  extra_args: ""
+
+featurecounts:
+  threads: 20
+  feature_type: "exon"
+  attribute: "gene_id"
+  strand: 0                  # 0=unstranded, 1=forward, 2=reverse
+  extra_args: ""
+
+slurm:
+  partition: "priority"
+  account: "prio_ns44"
+  mail_type: "FAIL,END"
+  mail_user: ""
+  time: "24:00:00"
+  mem: "64G"
+  cpus: 20
+
+conda:
+  r_env: "/nfs/roberts/pi/pi_ns44/yl2699/ycrc_conda/envs/R.4.4"
+
+modules:
+  init: "/apps/share/Modules/init/bash"
+  java: "Java/17"
+  fastqc: "FastQC/0.12.1-Java-17"
+  star: "STAR"
+  subread: "Subread"
+  r: ""
