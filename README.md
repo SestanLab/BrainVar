@@ -19,7 +19,9 @@ Processed single-nucleus transcriptomic and chromatin-accessibility data can be 
 
 ## Code availability and usage
 
-This repository contains code for data preprocessing, downstream analyses, and visualization associated with our manuscript, supporting the reproducibility of the study's findings. Analysis scripts are organized by workflow and scientific objective to facilitate navigation and reuse.
+This repository contains code for data preprocessing, downstream analyses, and visualization associated with our manuscript to support the reproducibility of the study's findings. Analysis scripts are organized by workflow and scientific objective to facilitate navigation and reuse.
+
+**Note:** During the analyses, we explored and evaluated different parameter settings to optimize analytical performance and robustness. Therefore, some parameters specified in the scripts may reflect intermediate or exploratory settings rather than those used for the final results. For the exact parameters, filtering criteria, and analytical procedures underlying the reported findings, please refer to the Methods section of our manuscript.
 
 ## Contact
 
