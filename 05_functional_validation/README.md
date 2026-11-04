@@ -2,9 +2,9 @@
 
 ## Overview
 
-This directory contains scripts for processing and analyzing bulk RNA-seq data from primary human cortical cell cultures treated with retinoic acid (RA), thyroid hormone (TH), or their combination (RA + TH), as well as for visualizing multielectrode array (MEA) recordings from primary mouse cortical neuronal cultures.
+This directory contains scripts for processing and analyzing bulk RNA-seq data from primary human cortical cell cultures treated with retinoic acid (RA), thyroid hormone (TH), or their combination (RA + TH).
 
-Bulk RNA-seq data were processed using a **custom RNA-seq pipeline developed for this study**, incorporating sequencing quality assessment, read alignment, and gene-level quantification. Downstream transcriptomic analyses were performed using **DESeq2** to characterize gene expression responses to individual and combined hormone treatments. Hormone-responsive genes were further compared with predicted RARB and THRB regulatory targets identified through SCENIC+ analyses. In parallel, MEA data were analyzed to visualize neuronal network activity across treatment conditions.
+Bulk RNA-seq data were processed using a custom-built RNA-seq pipeline for sequencing quality assessment, read alignment, and gene-level quantification. Downstream transcriptomic analyses were performed using **DESeq2** to characterize gene expression responses to individual and combined hormone treatments, providing insights into the regulatory roles of RA and TH signaling during neuronal maturation.
 
 For detailed experimental procedures, statistical criteria, and analysis parameters, please refer to the Methods section of our manuscript.
 
@@ -14,7 +14,7 @@ The analyses are organized into two major stages.
 
 ### P1. Bulk RNA-seq Processing (`P1_mapping_counting/`)
 
-This stage processes raw bulk RNA-seq reads from hormone-treated primary human cortical cell cultures using a custom-built RNA-seq pipeline.
+This stage processes raw bulk RNA-seq reads from hormone-treated primary human cortical cell cultures using an in-house RNA-seq processing pipeline.
 
 1. **Sample configuration:** Define sequencing samples, experimental conditions, and input files using `samples.tsv` and `config.yaml`.
 2. **Read quality assessment:** Evaluate sequencing quality using FastQC.
@@ -24,16 +24,13 @@ This stage processes raw bulk RNA-seq reads from hormone-treated primary human c
 
 The custom RNA-seq processing pipeline is provided in `P1_mapping_counting/bulkRNAseq_pipeline/`, with associated configuration files for reproducibility.
 
-### P2. Downstream Transcriptomic Analysis and MEA Visualization (`P2_downstream_exploration/`)
+### P2. Downstream Transcriptomic Analysis (`P2_downstream_exploration/`)
 
-This stage characterizes transcriptional responses to RA and TH treatments and visualizes neuronal network activity.
+This stage characterizes transcriptional responses to RA and TH treatments through exploratory analyses, sample-level quality assessment, and differential expression analysis.
 
-1. **Exploratory transcriptomic analysis (`N1_explore.R`):** Examine gene expression distributions, sample metadata, and overall transcriptional patterns.
-2. **PCA and sample correlation (`N2_PCA_correlation.R`):** Apply variance-stabilizing transformation and evaluate sample relationships using principal component analysis and Pearson correlation.
-3. **Differential expression analysis (`N3_DEG.R`):** Identify genes responsive to RA, TH, and RA + TH treatments relative to vehicle controls using DESeq2, with log2 fold-change shrinkage using ashr.
-4. **Regulatory target comparison (`N4_check_with_GRN_targetgenes.R`):** Compare hormone-responsive genes with predicted regulatory targets derived from SCENIC+ gene regulatory network analyses.
-5. **MEA activity visualization (`N6_mouse_MEA_heatmap.R`):** Generate heatmaps summarizing neuronal network activity across experimental conditions and recording time points.
-6. **MEA raster plots (`N7_mouse_MEA_rasterplot.R`, `N7_mouse_MEA_rasterplot_function.R`):** Visualize neuronal firing patterns and network activity using raster plots.
+1. **Exploratory analysis (`N1_explore.R`):** Examine gene expression distributions, sample metadata, and overall transcriptional patterns across treatment conditions.
+2. **PCA and sample correlation (`N2_PCA_correlation.R`):** Apply variance-stabilizing transformation (VST) and evaluate sample relationships using principal component analysis (PCA) and Pearson correlation.
+3. **Differential expression analysis (`N3_DEG.R`):** Identify differentially expressed genes in RA, TH, and RA + TH treatments relative to vehicle controls using DESeq2, with log2 fold-change shrinkage using ashr.
 
 ## Input Data
 
@@ -42,19 +39,16 @@ The analyses require the following inputs:
 - **Bulk RNA-seq data:** Paired-end sequencing reads from primary human cortical cell cultures treated with vehicle, RA, TH, or RA + TH.
 - **Sample metadata:** Sample identifiers, biological replicates, and treatment conditions.
 - **Reference genome and annotations:** Human reference genome GRCh38.p14 and GENCODE v49 gene annotations.
-- **Gene-level count matrices:** Read counts generated by the custom bulk RNA-seq preprocessing pipeline.
-- **Regulatory target gene sets:** Predicted RARB and THRB regulatory targets identified through SCENIC+ analyses.
-- **MEA recording data:** Neuronal activity measurements from primary mouse cortical cultures under different treatment conditions.
+- **Gene-level count matrices:** Read counts generated by the in-house bulk RNA-seq preprocessing pipeline for downstream transcriptomic analyses.
 
 ## Output Data
 
-The analyses generate the following outputs:
+The pipeline generates the following outputs:
 
-- **Gene-level expression matrices:** Raw read counts and normalized expression data for bulk RNA-seq samples.
+- **Gene-level count matrices:** Raw read counts generated from bulk RNA-seq samples.
+- **Normalized expression data:** Variance-stabilized gene expression matrices for exploratory analyses.
 - **Sample-level quality assessment:** PCA plots, sample correlation matrices, and exploratory transcriptomic visualizations.
-- **Differentially expressed genes:** Treatment-responsive gene sets and associated statistical results for RA, TH, and RA + TH comparisons.
-- **Regulatory target comparisons:** Overlap and expression analyses of hormone-responsive genes and predicted RARB–THRB regulatory targets.
-- **MEA visualizations:** Heatmaps and raster plots illustrating neuronal network activity across treatment conditions and recording time points.
+- **Differential expression results:** Treatment-responsive gene sets, log2 fold changes, and associated statistical results for RA, TH, and RA + TH treatments relative to vehicle controls.
 
 ## Software and Dependencies
 
@@ -73,12 +67,10 @@ Additional package dependencies and version information are provided in the repo
 
 ## Notes
 
-- Bulk RNA-seq preprocessing was performed using a **custom pipeline developed for this study**, available in `P1_mapping_counting/bulkRNAseq_pipeline/`.
+- Bulk RNA-seq preprocessing was performed using an in-house pipeline developed by the authors, provided in `P1_mapping_counting/bulkRNAseq_pipeline/`.
 - Pipeline configuration and sample information are provided in `config.yaml` and `samples.tsv`, respectively.
 - Differential expression analyses were performed independently for RA, TH, and RA + TH treatments relative to vehicle controls.
 - Genes with nominal *P* < 0.05 and absolute log2 fold change > 0.5 were classified as differentially expressed.
 - PCA was performed using the 3,000 most variable genes, and sample correlations were calculated using VST-transformed expression profiles.
-- Hormone-responsive genes were compared with computationally predicted regulatory targets from the BrainVar SCENIC+ analyses.
-- MEA visualization scripts are included alongside the transcriptomic analyses to support functional characterization of hormone treatments.
 - Raw sequencing data, large intermediate files, and restricted datasets are not included in this repository.
 - Detailed experimental methods and statistical analyses are described in the accompanying manuscript.
