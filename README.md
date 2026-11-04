@@ -12,10 +12,11 @@ Our analyses identified temporally coordinated gene programs underlying neuronal
 
 Raw sequencing data and processed data generated in this study will be available through the NIMH Data Archive (NDA; https://nda.nih.gov/) under the BrainVar collection as of the date of publication, subject to applicable data-access requirements. 
 
-Processed single-nucleus transcriptomic and chromatin-accessibility data can be interactively explored through the following resources:
-- BrainVar Portal (https://brainvar.org)
-- UCSC Cell Browser (brainvar.cells.ucsc.edu)
-- UCSC Genome Browser (https://genome-test.gi.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=singleCellSignalsPeaks).
+Processed single-nucleus transcriptomic and chromatin accessibility data can be interactively explored through the following resources:
+
+- **BrainVar Portal:** [https://brainvar.org](https://brainvar.org)
+- **UCSC Cell Browser:** [https://brainvar.cells.ucsc.edu](https://brainvar.cells.ucsc.edu)
+- **UCSC Genome Browser:** [https://genome-test.gi.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=singleCellSignalsPeaks](https://genome-test.gi.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=singleCellSignalsPeaks)
 
 ## Code availability and usage
 
